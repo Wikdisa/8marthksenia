@@ -1,0 +1,246 @@
+/* style.css - Праздничное оформление для сайта поздравления */
+
+/* Подключаем красивый шрифт с Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700&display=swap');
+
+/* Сбрасываем стандартные отступы и устанавливаем box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Основные стили для body */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%; /* Растягиваем градиент для анимации */
+    animation: gradientFlow 15s ease infinite; /* Анимируем фон */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    color: #333;
+}
+
+/* Анимация переливания градиента */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Стили для контейнера открытки (карточки с поздравлением) */
+.congratulation-card {
+    max-width: 700px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85); /* Полупрозрачный белый */
+    backdrop-filter: blur(10px); /* Эффект матового стекла */
+    -webkit-backdrop-filter: blur(10px); /* Для Safari */
+    border-radius: 50px;
+    padding: 50px 40px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    text-align: center;
+    z-index: 10; /* Чтобы карточка была поверх конфетти */
+    transition: transform 0.3s ease;
+}
+
+.congratulation-card:hover {
+    transform: scale(1.02);
+}
+
+/* Стили заголовка */
+.congratulation-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #b2452e, #e08f3a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* Стили основного текста (поздравления) */
+.congratulation-card p {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #2d2d2d;
+    font-weight: 400;
+}
+
+/* Стили для подписи (от кого) */
+.signature {
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 700;
+    color: #c44536;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    border-top: 2px dashed rgba(200, 200, 200, 0.7);
+    padding-top: 25px;
+}
+
+/* Стили для красивого выделения даты или важных слов */
+.highlight {
+    background: #f9e79f;
+    padding: 5px 10px;
+    border-radius: 30px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* Стили кнопки */
+.btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #f1c40f;
+    color: #2c3e50;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-radius: 60px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn:hover {
+    background: #e6b800;
+    box-shadow: 0 8px 25px rgba(230, 184, 0, 0.6);
+    transform: translateY(-3px);
+    border-color: #fff;
+}
+
+.btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(230, 184, 0, 0.4);
+}
+
+/* Анимация конфетти (псевдоэлементы для боди) */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none; /* Чтобы конфетти не мешало нажимать на кнопки */
+    z-index: 5;
+}
+
+body::before {
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 30px,
+        rgba(255, 215, 0, 0.1) 30px,
+        rgba(255, 215, 0, 0.1) 60px
+    );
+    animation: confettiFall 10s linear infinite;
+}
+
+body::after {
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(255, 105, 180, 0.1) 40px,
+        rgba(255, 105, 180, 0.1) 70px
+    );
+    animation: confettiFall 15s linear infinite reverse;
+}
+
+/* Анимация падения (дополнительный слой) */
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(100%) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+/* Декоративные круги для красоты */
+.confetti-dots {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.confetti-dots i {
+    position: absolute;
+    display: block;
+    width: 10px;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    animation: dotsFall 8s linear infinite;
+}
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 768px) {
+    .congratulation-card {
+        padding: 30px 20px;
+        border-radius: 30px;
+    }
+
+    .congratulation-card h1 {
+        font-size: 2.5rem;
+    }
+
+    .congratulation-card p {
+        font-size: 1.1rem;
+    }
+
+    .signature {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .congratulation-card h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Пример HTML структуры, для которой подойдет этот CSS: */
+/*
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поздравление!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="congratulation-card">
+        <h1>С Днём Рождения!</h1>
+        <p>Желаем счастья, здоровья и успехов во всех начинаниях! Пусть каждый день дарит радость и приятные сюрпризы.</p>
+        <p class="signature">С любовью, твои друзья ❤️</p>
+        <a href="#" class="btn">Принять пожелания</a>
+    </main>
+</body>
+</html>
+*/
